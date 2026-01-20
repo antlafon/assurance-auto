@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soumission Assurance Auto - INF3191</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Soumission Assurance Auto</h1>
+        </header>
+
+        <main>
+            <!-- Main Form -->
+            <form id="insuranceForm">
+                <!-- 1. Gender -->
+                <div class="form-group">
+                    <label for="gender">Quel est votre genre?</label>
+                    <select id="gender" required>
+                        <option value="">Sélectionnez</option>
+                        <option value="homme">Homme</option>
+                        <option value="femme">Femme</option>
+                        <option value="non-binaire">Non-binaire</option>
+                    </select>
+                    <div class="error-msg" id="genderError"></div>
+                </div>
+
+                <!-- 2. Date of Birth -->
+                <div class="form-group">
+                    <label for="dob">Quelle est votre date de naissance?</label>
+                    <input type="date" id="dob" required>
+                    <div class="error-msg" id="dobError"></div>
+                </div>
+
+                <!-- 3. Vehicle Value -->
+                <div class="form-group">
+                    <label for="vehicleValue">Quelle est la valeur d'achat de votre véhicule ($)?</label>
+                    <input type="number" id="vehicleValue" min="0" placeholder="ex: 25000" required>
+                    <div class="error-msg" id="vehicleValueError"></div>
+                </div>
+
+                <!-- 4. Vehicle Year -->
+                <div class="form-group">
+                    <label for="vehicleYear">Quelle est l'année de fabrication de votre véhicule?</label>
+                    <input type="number" id="vehicleYear" min="1900" placeholder="ex: 2020" required>
+                    <div class="error-msg" id="vehicleYearError"></div>
+                </div>
+
+                <!-- 5. Annual KM -->
+                <div class="form-group">
+                    <label for="annualKm">Combien de kilomètres parcourez-vous par année?</label>
+                    <input type="number" id="annualKm" min="0" placeholder="ex: 15000" required>
+                    <div class="error-msg" id="annualKmError"></div>
+                </div>
+
+                <!-- 6. Rear Camera -->
+                <div class="form-group">
+                    <label>Est-ce que votre véhicule possède une caméra de recul?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="camera" value="oui" required> Oui</label>
+                        <label><input type="radio" name="camera" value="non"> Non</label>
+                    </div>
+                    <div class="error-msg" id="cameraError"></div>
+                </div>
+
+                <!-- 7. Claims Past 6 Years (Trigger for Progressive Disclosure) -->
+                <div class="form-group">
+                    <label>Avez-vous fait des réclamations d'assurance auto dans les 6 dernières années?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="claimsPast6y" value="oui" required> Oui</label>
+                        <label><input type="radio" name="claimsPast6y" value="non"> Non</label>
+                    </div>
+                    <div class="error-msg" id="claimsPast6yError"></div>
+                </div>
+
+                <!-- Progressive Disclosure Section: Claims Details -->
+                <div id="claimsDetailsSection" class="hidden">
+                    <!-- 8. Number of claims -->
+                    <div class="form-group">
+                        <label for="numClaims">Combien de réclamations avez-vous faites?</label>
+                        <input type="number" id="numClaims" min="0" max="10" placeholder="ex: 1">
+                        <div class="error-msg" id="numClaimsError"></div>
+                    </div>
+
+                    <!-- 9. Dynamic Claim Amounts -->
+                    <div id="claimAmountsContainer">
+                        <!-- Javascript will insert claim amount inputs here -->
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn">Calculer la soumission</button>
+            </form>
+
+            <!-- Results Section (Hidden by default) -->
+            <div id="resultSection" class="hidden">
+                <div id="successResult" class="hidden">
+                    <h2>Résultat de la soumission</h2>
+                    <div class="price-box">
+                        <p>Prime annuelle: <span id="annualPrice"></span> $</p>
+                        <p>Prime mensuelle: <span id="monthlyPrice"></span> $</p>
+                    </div>
+                </div>
+
+                <div id="failResult" class="hidden">
+                    <h2>Refusé</h2>
+                    <p class="rejection-msg">Désolé, nous n'avons aucun produit à offrir pour ce profil de client.</p>
+                    <ul id="rejectionReasons"></ul>
+                </div>
+
+                <button id="resetBtn">Faire une nouvelle soumission</button>
+            </div>
+        </main>
+    <script src="script.js"></script>
+</body>
+</html>
